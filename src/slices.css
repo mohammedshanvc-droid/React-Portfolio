@@ -1,0 +1,207 @@
+html.js #projects .work-media {
+  clip-path: none;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+#projects .work-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+#projects .work-grid.work-grid-single {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+#projects .work-item {
+  grid-column: span 1;
+}
+
+#projects .work-item:last-child:nth-child(odd),
+#projects .work-item.work-item-single {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 24px;
+}
+
+#projects .work-media {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 10;
+  background: transparent;
+  overflow: visible;
+  transform: none;
+}
+
+#projects .work-item:last-child:nth-child(odd) .work-media {
+  aspect-ratio: 16 / 10;
+}
+
+#projects .work-media-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: box-shadow 0.55s var(--ease);
+  box-shadow: 0 18px 40px -28px rgba(12, 12, 18, 0.28);
+}
+
+#projects .work-item:hover .work-media-stage {
+  box-shadow: 0 36px 64px -30px rgba(12, 12, 18, 0.38);
+}
+
+#projects .work-media-stage > img,
+#projects .work-media-stage > video,
+#projects .work-placeholder,
+#projects .work-shimmer,
+#projects .work-glare,
+#projects .work-scrim,
+#projects .slice-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+#projects .work-media.sliced .work-media-stage > img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#projects .slice-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #ecece9;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+#projects .slice-wrap.is-ready {
+  opacity: 1;
+}
+
+#projects .work-media.playing .slice-wrap {
+  opacity: 0;
+}
+
+/* Always bright & vibrant slices across all modes */
+#projects .slice {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  filter: brightness(1.1) contrast(1.04) saturate(1.1);
+  transition:
+    transform 0.95s var(--ease-out) calc(var(--i, 0) * 52ms),
+    translate 0.65s var(--ease),
+    scale 0.9s var(--ease-out),
+    opacity 0.65s var(--ease-out) calc(var(--i, 0) * 45ms),
+    filter 0.55s var(--ease);
+  will-change: transform;
+}
+
+/* Mode 1: Horizontal strips */
+#projects .work-media.slice-horizontal .slice {
+  transform: translateX(calc(var(--dir) * 104%));
+}
+
+#projects .work-media.slice-horizontal.cut-in .slice {
+  transform: none;
+}
+
+#projects .work-item:hover .work-media.slice-horizontal .slice {
+  filter: brightness(1.17) contrast(1.06) saturate(1.16);
+  scale: 1.05;
+  transform: perspective(700px) rotateY(calc(var(--dir) * 2.2deg));
+}
+
+#projects .work-item:hover .work-media.slice-horizontal .slice:nth-child(odd) {
+  translate: 12px 0;
+}
+
+#projects .work-item:hover .work-media.slice-horizontal .slice:nth-child(even) {
+  translate: -12px 0;
+}
+
+/* Mode 2: Vertical columns */
+#projects .work-media.slice-vertical .slice {
+  transform: translateY(calc(var(--dir) * 104%));
+}
+
+#projects .work-media.slice-vertical.cut-in .slice {
+  transform: none;
+}
+
+#projects .work-item:hover .work-media.slice-vertical .slice {
+  filter: brightness(1.17) contrast(1.06) saturate(1.16);
+  scale: 1.05;
+  transform: perspective(700px) rotateX(calc(var(--dir) * 2.4deg));
+}
+
+#projects .work-item:hover .work-media.slice-vertical .slice:nth-child(odd) {
+  translate: 0 12px;
+}
+
+#projects .work-item:hover .work-media.slice-vertical .slice:nth-child(even) {
+  translate: 0 -12px;
+}
+
+/* Mode 3: Mosaic / Grid tiles */
+#projects .work-media.slice-grid .slice {
+  opacity: 0;
+  transform: translate(calc(var(--hx, 1) * 22px), calc(var(--hy, 1) * 22px)) scale(0.84);
+}
+
+#projects .work-media.slice-grid.cut-in .slice {
+  opacity: 1;
+  transform: none;
+}
+
+#projects .work-item:hover .work-media.slice-grid .slice {
+  filter: brightness(1.17) contrast(1.06) saturate(1.16);
+  scale: 1.045;
+  translate: calc(var(--hx, 1) * 5px) calc(var(--hy, 1) * 5px);
+  transform: perspective(700px) rotateY(calc(var(--dir) * 2.2deg)) rotateX(calc(var(--dir) * -1.4deg));
+}
+
+@media (max-width: 900px) {
+  #projects .work-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #projects .work-item,
+  #projects .work-item:nth-child(n),
+  #projects .work-item:last-child:nth-child(odd),
+  #projects .work-item.work-item-single {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  #projects .work-item:last-child:nth-child(odd) .work-media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #projects .slice-wrap {
+    display: none;
+  }
+
+  #projects .work-media.sliced .work-media-stage > img {
+    opacity: 1;
+  }
+}

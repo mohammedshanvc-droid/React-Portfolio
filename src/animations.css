@@ -1,0 +1,506 @@
+/* =========================
+   1. SMOOTH PRELOADER
+   ========================= */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0c0c12;
+  color: #e6e6e4;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.85s var(--ease);
+  will-change: clip-path;
+}
+
+.preloader.is-exiting {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.preloader-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(230, 230, 228, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 230, 228, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+  pointer-events: none;
+}
+
+.preloader-inner {
+  position: relative;
+  width: min(760px, 88vw);
+  display: grid;
+  gap: 36px;
+  transition: transform 0.75s var(--ease), opacity 0.55s var(--ease);
+}
+
+.preloader.is-exiting .preloader-inner {
+  transform: translateY(-48px) scale(0.97);
+  opacity: 0;
+}
+
+.preloader-top,
+.preloader-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(230, 230, 228, 0.6);
+}
+
+.preloader-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preloader-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5c7eea;
+  box-shadow: 0 0 12px #5c7eea;
+  animation: pulseAccent 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseAccent {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+.preloader-center {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.preloader-name-wrap {
+  overflow: hidden;
+}
+
+.preloader-name {
+  display: inline-block;
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 4.5vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  animation: preloaderTitleIn 0.8s var(--ease-out) both;
+}
+
+@keyframes preloaderTitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.preloader-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader-num {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+}
+
+.preloader-pct {
+  font-size: 0.9rem;
+  color: #5c7eea;
+}
+
+.preloader-bar-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.preloader-bar-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(230, 230, 228, 0.14);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.preloader-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #6b8cff);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* =========================
+   2. HERO ENTRANCE REVEAL
+   ========================= */
+html.js:not(.is-loaded) .navbar {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+html.js.is-loaded .navbar {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.75s var(--ease-out) 0.15s,
+    transform 0.45s var(--ease),
+    background 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+html.js .hero-title .char {
+  opacity: 0;
+  transform: translateY(110%) rotateX(-35deg);
+  transform-origin: 50% 100%;
+}
+
+html.js.is-loaded .hero-title .char {
+  animation: charIn 0.95s var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 38ms + 160ms);
+}
+
+@keyframes charIn {
+  from {
+    opacity: 0;
+    transform: translateY(110%) rotateX(-35deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js:not(.is-loaded) .hero-photo {
+  clip-path: inset(100% 0 0 0);
+}
+
+html.js.is-loaded .hero-photo {
+  animation: photoIn 1.25s var(--ease) 0.2s both;
+}
+
+@keyframes photoIn {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+html.js:not(.is-loaded) .hero-badge,
+html.js:not(.is-loaded) .hero-location {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.js.is-loaded .hero-badge,
+html.js.is-loaded .hero-location {
+  animation: fadeUp 0.95s var(--ease-out) 0.55s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================
+   3. SCROLL ENTRANCE REVEALS
+   ========================= */
+.section-title.split .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+
+.section-title.split .ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(105%) rotateX(-32deg);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.85s var(--ease-out) calc(var(--i, 0) * 26ms),
+    opacity 0.55s var(--ease-out) calc(var(--i, 0) * 26ms);
+}
+
+.section-title.split.is-visible .ch {
+  opacity: 1;
+  transform: none;
+}
+
+html.js .reveal {
+  opacity: 0;
+  translate: var(--dx, 0px) 48px;
+  filter: blur(4px);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0px);
+  transition:
+    opacity 0.85s var(--ease-out) var(--delay, 0s),
+    translate 0.95s var(--ease-out) var(--delay, 0s),
+    filter 0.85s var(--ease-out) var(--delay, 0s),
+    transform 0.55s var(--ease),
+    border-color 0.4s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+html.js .reveal .tag {
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+}
+
+html.js .reveal.is-visible .tag {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-out) calc(var(--t, 0) * 40ms + 0.18s),
+    transform 0.55s var(--ease-out) calc(var(--t, 0) * 40ms + 0.18s),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+/* =========================
+   4. GLOBAL SCROLL, TICKER & CURSOR
+   ========================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--accent), #5d80ec);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(43, 74, 158, 0.35);
+}
+
+.navbar.nav-hidden {
+  transform: translateY(-105%) !important;
+}
+
+.navbar.nav-scrolled {
+  background: rgba(230, 230, 228, 0.88);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 32px -24px rgba(12, 12, 18, 0.25);
+}
+
+.ticker {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(241, 241, 239, 0.55);
+  padding: 16px 0;
+  user-select: none;
+}
+
+.ticker-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: tickerScroll 36s linear infinite;
+  will-change: transform;
+}
+
+.ticker:hover .ticker-row {
+  animation-play-state: paused;
+}
+
+.ticker-row span {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.3s var(--ease);
+}
+
+.ticker-row span:hover {
+  color: var(--accent);
+}
+
+.ticker-row i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  will-change: transform;
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(12, 12, 18, 0.38);
+  transition:
+    opacity 0.3s var(--ease),
+    width 0.35s var(--ease),
+    height 0.35s var(--ease),
+    margin 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    background 0.35s var(--ease);
+  will-change: transform;
+}
+
+.cursor-dot.is-live,
+.cursor-ring.is-live {
+  opacity: 1;
+}
+
+.cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: var(--accent);
+  background: rgba(43, 74, 158, 0.08);
+}
+
+/* =========================
+   5. MISC MICRO ANIMATIONS
+   ========================= */
+.typed::after {
+  content: "|";
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.hero-badge .dot {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(12, 12, 18, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(12, 12, 18, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(12, 12, 18, 0); }
+}
+
+.globe {
+  animation: spin3d 14s linear infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes spin3d {
+  0% { transform: perspective(300px) rotateY(0deg) rotateX(12deg); }
+  50% { transform: perspective(300px) rotateY(180deg) rotateX(-12deg); }
+  100% { transform: perspective(300px) rotateY(360deg) rotateX(12deg); }
+}
+
+.work-body details[open] ul {
+  animation: fadeUp 0.5s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .preloader {
+    display: none !important;
+  }
+
+  html.js:not(.is-loaded) .navbar,
+  html.js:not(.is-loaded) .hero-badge,
+  html.js:not(.is-loaded) .hero-location {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.js:not(.is-loaded) .hero-photo {
+    clip-path: none;
+  }
+
+  html.js .reveal,
+  html.js .reveal .tag,
+  html.js .work-reveal,
+  html.js .work-reveal .tag,
+  .section-title.split .ch {
+    opacity: 1;
+    translate: none;
+    transform: none;
+    filter: none;
+  }
+
+  html.js .hero-title .char {
+    opacity: 1;
+    transform: none;
+  }
+}
